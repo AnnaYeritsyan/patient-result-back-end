@@ -12,6 +12,12 @@ def run_update_code():
     print(output.decode())
 
 
+def run_pip_install():
+    print('[INFO] Pip install -r requirements.txt')
+    output = subprocess.check_output(["git", "pull"])
+    print(output.decode())
+
+
 def run_migrations():
     print('[INFO] Starting "alembic upgrade".')
     alembic_cmd = [
@@ -51,8 +57,12 @@ def run_server():
 
 
 if __name__ == "__main__":
+    argv = sys.argv
     # update code
     run_update_code()
+    # install pip modules
+    if len(argv) > 1 and argv[1] == 'pip':
+        run_pip_install()
     # upgrade DB
     run_migrations()
     # run server
