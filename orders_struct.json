@@ -1,0 +1,33 @@
+{
+  "user": {
+    "user_access_id": "asd-sdsd-sds11",
+    "email": "email@email.email",
+    "name": "Alice",
+    "surname": "Lalayan",
+    "patronymic": "George",
+    "dob": "1985-07-12",
+    "role": "PATIENT"
+  },
+  "orders": [
+    {
+      "id": 10,
+      "doctor": "Doctor Doctor",
+      "doctor_access_id": "asd-sdsd-sds",
+      "number": "Complete Blood Count",
+      "created_date": "2025-05-15",
+      "blank_count": 2,
+      "blanks": [
+        {
+          "name": "qwet werer",
+          "visit_date": "1985-07-12",
+          "file": "123123sdfsdbvvrt"
+        },
+        {
+          "name": "qwet werer1",
+          "visit_date": "1985-07-12",
+          "file": "123123sdfsdbvvrt1"
+        }
+      ]
+    }
+  ]
+}
