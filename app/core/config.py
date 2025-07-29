@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     RESET_TOKEN_EXPIRE_MINUTES: int = 60  # 1 hour
     ALGORITHM: str = "HS256"
+
     CSRF_KEY: str = "a_very_strong_password_123!"
     CSRF_TOKEN_EXPIRE_MINUTES: int = 60
 

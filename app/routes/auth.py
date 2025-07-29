@@ -120,13 +120,22 @@ async def login(
     return {"status": "OK"}
 
 
+@router.post("/logout")
+# @limiter.limit
+async def logout(
+    response: Response,
+    current_user: models.User = Depends(get_current_user)
+):
+    # Delete HTTP-only cookies
+    response.delete_cookie(key="access_token")
+    response.delete_cookie(key="refresh_token")
+    return {"status": "OK"}
+
+
 @router.post("/refresh", response_model=schemas.Token)
 async def refresh_token(
     request: Request,
     response: Response,
-    _=csrf_protected(),
-    x_csrf_token: Annotated[str | None, Header()] = None,
-    x_payload_id: Annotated[str | None, Header()] = None,
     db=Depends(get_db)
 ):
     refresh_token = request.cookies.get("refresh_token")
@@ -186,12 +195,7 @@ async def refresh_token(
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
 
-    return {
-        "access_token": new_access_token,
-        "refresh_token": new_refresh_token,
-        "token_type": "bearer",
-        "csrf_token": csrf_token,
-    }
+    return {"Success": "OK"}
 
 
 @router.post("/forgot-password")
