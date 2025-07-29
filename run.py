@@ -6,7 +6,14 @@ import uvicorn
 from app.core.config import settings
 
 
+def run_update_code():
+    print('[INFO] Updating code.')
+    output = subprocess.check_output(["git", "pull"])
+    print(output.decode())
+
+
 def run_migrations():
+    print('[INFO] Starting "alembic upgrade".')
     alembic_cmd = [
         sys.executable,  # Uses the same Python interpreter
         "-m",
@@ -30,7 +37,7 @@ def run_migrations():
 
 
 def run_server():
-    """Run FastAPI application with Uvicorn programmatically"""
+    print('[INFO] Starting "uvicorn".')
     uvicorn.run(
         "app.main:app",
         host=settings.HOST,
@@ -44,7 +51,8 @@ def run_server():
 
 
 if __name__ == "__main__":
-    # upgrade code
+    # update code
+    run_update_code()
     # upgrade DB
     run_migrations()
     # run server
